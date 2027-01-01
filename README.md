@@ -27,6 +27,13 @@ An empty room on your own PC to try any hero and weapon on any enemy, standing s
 The damage, the health of the enemies, what they do to you and how your health and mana come back follow rules measured in recorded dungeons. The health of the enemies and most hits fit to the last point. Your health and mana come back every 5 seconds, as in the game. Still not measured are the burns that enemies put on you, how much resistance takes from a burn, and the bleeding of the Skull Charm. Pets cannot be hurt here.
 <!-- /drh:show -->
 
+## For other mods
+
+The room has no server messages to read, so it tells these on `facade.eventManager`, as a `DataEvent` with its parts between commas. They come just before the game shows the hit.
+
+- `TRAINING_FLOOR_HIT`, for a hit or a heal: attacker, who is hit, damage (below 0 for a hit), weapon slot, 1 for a booster, attack, its target, suffer, knockback, critical, effectiveness. The first two and the target are the game's object ids, the attack is its id in the game's table.
+- `TRAINING_FLOOR_BURN`, for what a buff burns: who, damage (below 0), the id of its color in the game's table.
+
 ## Credits
 
 - Icons: [Lucide](https://lucide.dev), ISC License, some from Feather, MIT License. The full texts are at the end of `src/Icons.hx`.

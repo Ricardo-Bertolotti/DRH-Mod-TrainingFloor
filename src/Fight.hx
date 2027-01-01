@@ -330,6 +330,7 @@ class Fight {
 		var amount = share > 0 ? share * hero.maxHitPoints : attack.DamageMod * (choices.power(one.attack.weaponSlot)
 			+ hero.stats.values[DBGlobal.MAGIC_ATK]);
 		one.damage = Std.int(amount);
+		News.hit(game, one);
 		hero.ReceiveCombatResult(one);
 		bars.add(0, amount, 0);
 	}
@@ -454,8 +455,10 @@ class Fight {
 				buffs.give(row.SelfBuffOnHit2, null, 0, gear.factor(slot, "BUFF_GRANT_DURATION_MULTIPLIER"), null);
 		}
 		var push = armed ? extras(slot, foe, force.power) : 0;
-		if (attack.DamageMod < 0)
+		if (attack.DamageMod < 0) {
+			News.hit(game, one);
 			foe.npc.ReceiveCombatResult(one);
+		}
 		if (choices.get("fight") == 1 && (attack.DamageMod < 0 || push != 0))
 			foe.stagger(one, row, force.from, push);
 		if (attack.DamageMod < 0 && lower(foe, -one.damage) && armed && Math.random() * 100 < gear.sum(slot, "SPAWN_FOOD_ON_DEATH_PERCENTAGE"))
@@ -501,6 +504,7 @@ class Fight {
 				amount *= 1 - Math.min(ARMOR, hero.stats.values[DBGlobal.MELEE_DEF + against] + guard.multiplier.values[DBGlobal.MELEE_DEF + against]);
 			// At 0% it still hits, and does what it does besides damage
 			one.damage = -Math.ceil(tidy(amount));
+			News.hit(game, one);
 			hero.ReceiveCombatResult(one);
 			buffs.from(tables.byId("Attack", one.attack.attackType), null, 1, 1, null);
 			hurt(-one.damage);
@@ -526,6 +530,7 @@ class Fight {
 			buffs.from(tables.byId("Attack", one.attack.attackType), foe, by.power, 1, cause);
 			if (attack.DamageMod >= 0)
 				return;
+			News.hit(game, one);
 			foe.npc.ReceiveCombatResult(one);
 			lower(foe, -one.damage);
 		});
@@ -562,6 +567,7 @@ class Fight {
 	}
 
 	public function burn(foe:Foe, color:Int, amount:Int, cause:Blow):Void {
+		News.burn(game, foe == null ? hero.id : foe.npc.id, -amount, color);
 		if (foe == null) {
 			hero.ReceivedBuffEffect(-amount, color, 0);
 			hurt(amount);
