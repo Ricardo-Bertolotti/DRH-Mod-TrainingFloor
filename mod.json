@@ -2,9 +2,9 @@
   "id": "training_floor",
   "name": "Training Floor",
   "description": "An empty room on your own PC to try any hero and weapon on any enemy, standing still or fighting back.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "RB7",
-  "api": "1.8",
+  "api": "1.9",
   "entry": "Main",
   "uses": ["extends"],
   "drh": "22"

@@ -31,6 +31,8 @@ class Tag {
 			return;
 		var root = foe.npc.actorView.root;
 		made = new ActorNametag(game, game.assetLoadingComponent, null, Skill.number(foe.row.NametagY, 110));
+		// The game's own first text is "Hello World!"
+		made.screenName = "";
 		root.addChild(made);
 	}
 

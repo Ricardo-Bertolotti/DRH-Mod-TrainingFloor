@@ -284,7 +284,8 @@ class Room {
 		game.steamAchievementsManager = achievements;
 		var now = game.mainStateMachine.currentState;
 		if (Std.isOfType(now, RunState) || Std.isOfType(now, LoadingScreenState))
-			game.mainStateMachine.enterTownState();
+			// As the game leaves a dungeon: other mods wait for it, to join a friend
+			game.mainStateMachine.enterReloadTownState();
 		ctx.log("room closed");
 		closed();
 	}

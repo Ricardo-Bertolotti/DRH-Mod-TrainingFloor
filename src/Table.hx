@@ -27,7 +27,7 @@ class Table {
 
 	static inline final LEAST_HIGH = 98;
 
-	/** As it is at first, in the corner of the screen: nine lines. */
+	/** As it is at first, halfway down the left side, where neither layout of the game's HUD has anything: nine lines. */
 	static inline final WIDE = 653;
 
 	static inline final HIGH = 434;
@@ -134,7 +134,7 @@ class Table {
 		if (sized && saved.length > 5)
 			view = saved[5];
 		root.x = sized ? saved[0] : 0;
-		root.y = sized ? saved[1] : 0;
+		root.y = sized ? saved[1] : (ctx.viewHeight - high * look.scale()) / 2;
 		root.visible = Panel.popups(ctx).numChildren == 0;
 		Panel.popups(ctx).addEventListener(Event.ADDED, covered);
 		Panel.popups(ctx).addEventListener(Event.REMOVED, uncovered);

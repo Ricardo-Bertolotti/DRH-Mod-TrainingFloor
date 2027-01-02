@@ -27,6 +27,20 @@ An empty room on your own PC to try any hero and weapon on any enemy, standing s
 The damage, the health of the enemies, what they do to you and how your health and mana come back follow rules measured in recorded dungeons. The health of the enemies and most hits fit to the last point. Your health and mana come back every 5 seconds, as in the game. Still not measured are the burns that enemies put on you, how much resistance takes from a burn, and the bleeding of the Skull Charm. Pets cannot be hurt here.
 <!-- /drh:show -->
 
+## Changelog
+
+### 1.0.1
+
+- Dungeon Replay Cinema, and any other mod, can read every hit and burn in the room. Thank you to Drandox, who suggested it and wrote it.
+- The attack log opens at the left side, halfway down, and no longer covers your hero's health and mana. If you moved it before, it stays where you left it.
+- Enemies of big hordes no longer show "Hello World!" over their heads for a moment.
+- The button's target is drawn right at every size. In the small picture with other mods' buttons, it was a red blot.
+- Joining a friend from inside the room with another mod now takes you to them. Before, it only brought you back to town.
+
+### 1.0.0
+
+- First version.
+
 ## For other mods
 
 The room has no server messages to read, so it tells these on `facade.eventManager`, as a `DataEvent` with its parts between commas. They come just before the game shows the hit.
@@ -38,3 +52,4 @@ The room has no server messages to read, so it tells these on `facade.eventManag
 
 - Icons: [Lucide](https://lucide.dev), ISC License, some from Feather, MIT License. The full texts are at the end of `src/Icons.hx`.
 - Every other picture is loaded from the game itself.
+- [Drandox](https://github.com/Drandoxy), who makes Dungeon Replay Cinema, suggested and wrote the messages for other mods.

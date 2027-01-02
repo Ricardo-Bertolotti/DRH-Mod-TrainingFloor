@@ -13,8 +13,6 @@ import uI.popup.DBUITwoButtonPopup;
 
 /** A button that opens the training room from town, and the choices inside it. */
 class Main extends Mod {
-	static inline final DARK = 0x2A1206;
-
 	var ctx:Context;
 
 	var button:MenuButton;
@@ -99,15 +97,14 @@ class Main extends Mod {
 	function closed():Void
 		room = null;
 
-	/** A red and white target. Few and wide rings, as the button can be tiny among those of other mods. */
+	/** A red and white target. The white ring is a line: the game smooths lines at any size, and a fill alone breaks when it is small. */
 	function draw(into:Sprite):Void {
 		var g = into.graphics;
-		var colors = [DARK, 0xE0301E, 0xFFF4DC, 0xE0301E];
-		var sizes = [20, 18.5, 12.5, 6.5];
-		for (i in 0...colors.length) {
-			g.beginFill(colors[i]);
-			g.drawCircle(0, 0, sizes[i]);
-			g.endFill();
-		}
+		g.lineStyle(1.5, 0x2A1206);
+		g.beginFill(0xE0301E);
+		g.drawCircle(0, 0, 19.25);
+		g.endFill();
+		g.lineStyle(6, 0xFFF4DC);
+		g.drawCircle(0, 0, 9.5);
 	}
 }
